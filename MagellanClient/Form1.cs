@@ -49,8 +49,8 @@ namespace MagellanClient
 
         private void button_Connect_Click(object sender, EventArgs e)
         {
-            _iReaderServer.InstrumentName = _DeviceName;    //"Sunrise"; //"Infinite Series" // "ConnectDotNet" (for Spark);
-            _iReaderServer.CommType = 1; // 1 == Simulate
+            _iReaderServer.InstrumentName = _DeviceName;    // "ConnectDotNet" (for Spark);
+            _iReaderServer.CommType = 1; // 1 == Simulate, 0 == Real instrument
             _iInstrument = _iReaderServer.CreateInstrumentObject();
             Debug.Assert(_iInstrument != null);
             _iMagellan.InstrumentObject = _iInstrument;
@@ -139,14 +139,11 @@ namespace MagellanClient
 
             //string sError = iInstrument.GetLastError();
             //iInstrument.ResetLastError();
-            //iInstrument.PowerDownAfter = 0;
             _iWorkspace.ErrorProtocol = null;
             //iWorkspace.FileName = "D:\\Temp\\MyWorkspace";
             //iWorkspace.Empty = true;
-            //bool bOK = iWorkspace.InsertMethod("F200_Sim_Lumi_SampleTracking.mth");
             richTextBox_Output.AppendText("iWorkspace: Method = " + _iWorkspace.LoadedMethod + "\n");
 
-            //int nRuntime = _iWorkspace.ExpectedRunTime;
             bool bOk = _iWorkspace.StartRun();
             richTextBox_Output.AppendText("iWorkspace: Start Run = " + bOk + "\n");
             while (_iWorkspace.Status < 1)
