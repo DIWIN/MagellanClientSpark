@@ -49,7 +49,9 @@ namespace MagellanClient
 
         private void button_Connect_Click(object sender, EventArgs e)
         {
-            _iReaderServer.InstrumentName = _DeviceName;    // "ConnectDotNet" (for Spark);
+            _iReaderServer.InstrumentName = _DeviceName;
+            // "ConnectDotNet" (for Spark) connects the last connected instrument;
+            // "ConnectDotNet:NAME=SPARK10M:Instrument1" connects a SPARK10M device with serial number Instrument1
             _iReaderServer.CommType = 1; // 1 == Simulate, 0 == Real instrument
             _iInstrument = _iReaderServer.CreateInstrumentObject();
             Debug.Assert(_iInstrument != null);
